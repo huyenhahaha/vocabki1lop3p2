@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn từ vựng Tiếng Anh 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e5f8ff,#fff0f6 60%,#fff8df);font-family:Nunito,"Quicksand",system-ui,sans-serif;color:#263d50}
+header{text-align:center;padding:22px 14px 12px}.tag{display:inline-block;background:white;border:2px solid #8ed9f4;border-radius:30px;padding:7px 17px;font-weight:900;color:#2879a8}
+h1{color:#245b83;margin:9px;font-size:clamp(26px,5vw,38px)}.sub{color:#58758a;font-weight:700}
+.wrap{max-width:820px;margin:auto;padding:12px 15px 40px}.panel{background:#ffffffed;border:2px solid #b7e8fb;border-radius:24px;padding:18px;box-shadow:0 9px 0 #cceefa,0 15px 30px #7ab8d522}
+.row,.controls,.units{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}.meta{font-weight:900;color:#557d96}.score{background:#fff4d6;padding:8px 12px;border-radius:12px;font-weight:900}
+.units{margin:15px 0}.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #0002}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}.blue{background:#55bce9;color:#083c5b}.pink{background:#ffb0c8;color:#77334d}.gold{background:#ffe08a;color:#72500a}.soft{background:#e7f6ff;color:#245b83}.unitbtn.active{background:#245b83;color:white}
+.progress{height:11px;background:#e6f1f6;border-radius:20px;overflow:hidden;margin:13px 0}.bar{height:100%;background:linear-gradient(90deg,#57c3ed,#8be2c9);width:0;transition:.2s}
+.card{margin:17px 0;background:linear-gradient(145deg,#fff,#f1fbff);border:3px solid #9edcf5;border-radius:23px;padding:25px 18px;text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:8px}.card .answer-reveal{margin:8px 0 0}.card-next{margin-top:10px}
+.prompt-label{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#7894a6;font-weight:1000}.vn{font-size:clamp(27px,5vw,38px);font-weight:1000;color:#245b83;margin:10px 0}
+input{width:100%;padding:16px;border:2px solid #a9dff3;border-radius:15px;font-size:22px;outline:none;text-align:center;background:#fff}
+input:focus{border-color:#ff9fbd;box-shadow:0 0 0 4px #ffdae6}.feedback{min-height:36px;text-align:center;font-weight:1000;margin:12px 0;font-size:17px}.good{color:#15956f}.bad{color:#d85d76}.answer-reveal{background:#fff4d6;border:2px dashed #f4c75f;border-radius:15px;padding:12px;text-align:center;margin:10px 0}.en{font-size:27px;font-weight:1000;color:#df668e}.ipa{color:#698398;font-weight:800}.example{color:#56758a;font-style:italic;margin-top:5px}.small{font-size:13px;color:#718a9a;line-height:1.5}.hide{display:none!important}footer{text-align:center;color:#7b98a9;font-size:12px;margin-top:18px}
+@media(max-width:520px){.panel{padding:13px}.card{padding:20px 12px}}
+</style></head><body>
+<header><span class="tag">🌟 ENGLISH 3 · VOCABULARY</span><h1>Thử thách nhớ từ vựng</h1><div class="sub">Đọc nghĩa tiếng Việt → Tự viết từ tiếng Anh → Nghe và đọc theo</div></header>
+<main class="wrap"><section class="panel">
+<div class="row"><span class="meta" id="unitLabel"></span><span class="score">⭐ Điểm: <span id="score">0</span></span></div>
+<div class="units" id="units"></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="row"><span class="meta" id="counter"></span><span class="meta">Hãy nhớ mặt chữ nhé!</span></div>
+<div class="card" id="flashcard">
+<div class="prompt-label" id="promptLabel">Từ tiếng Việt</div>
+<div class="vn" id="vn"></div>
+<div class="small" id="cardInstruction">Em hãy nhớ và viết từ tiếng Anh tương ứng vào ô bên dưới.</div>
+<div class="answer-reveal hide" id="reveal">
+<div class="small">ĐÁP ÁN ĐÚNG</div><div class="en" id="en"></div><div class="ipa" id="ipa"></div><div class="example" id="example"></div>
+<div class="controls" style="margin-top:10px"><button class="btn pink" id="listen">🔊 Nghe phát âm</button><button class="btn soft" id="slow">🐢 Nghe chậm</button></div>
+<div class="small">Em hãy đọc từ này thành tiếng 2 lần nhé!</div>
+<button class="btn blue card-next" id="cardNext">Thẻ tiếp theo →</button>
+</div>
+</div>
+<input id="answer" autocomplete="off" autocapitalize="none" placeholder="Write the English word here..." aria-label="Nhập từ tiếng Anh">
+<div class="controls" style="margin-top:13px"><button class="btn blue" id="check">Kiểm tra đáp án ✓</button><button class="btn gold" id="hint">Gợi ý chữ cái đầu</button></div>
+<div class="feedback" id="feedback"></div>
+
+<div class="controls" style="margin-top:12px"><button class="btn soft" id="prev">← Thẻ trước</button><button class="btn gold" id="shuffle">🔀 Đảo thẻ</button></div>
+<p class="small">Cách học: nhìn nghĩa tiếng Việt, tự nhớ và gõ từ tiếng Anh. Sau khi kiểm tra, xem đáp án, nghe phát âm và đọc theo. Chỉ được cộng điểm khi trả lời đúng.</p>
+</section><footer>🌈 Cố gắng từng từ một nhé! Em làm được! 💗</footer></main>
+<script>
+const DATA=[["Unit 6 – Our school", [["art room", "/ˈɑːt ruːm/", "phòng mỹ thuật", "We have an art room at school."], ["classroom", "/ˈklɑːsruːm/", "phòng học", "This is my classroom."], ["computer room", "/kəmˈpjuːtə ruːm/", "phòng máy tính", "We have a computer room."], ["gym", "/dʒɪm/", "phòng thể chất", "I play sports in the gym."], ["library", "/ˈlaɪbrəri/", "thư viện", "I read books in the library."], ["music room", "/ˈmjuːzɪk ruːm/", "phòng âm nhạc", "We sing in the music room."], ["playground", "/ˈpleɪɡraʊnd/", "sân chơi", "We play in the playground."], ["school", "/skuːl/", "trường học", "I go to school every day."]]], ["Unit 7 – Classroom instructions", [["close", "/kləʊz/", "đóng (lại)", "Close your book, please."], ["come in", "/kʌm ɪn/", "đi vào", "Come in, please."], ["go out", "/ɡəʊ aʊt/", "đi ra ngoài", "Go out, please."], ["sit down", "/sɪt daʊn/", "ngồi xuống", "Sit down, please."], ["speak", "/spiːk/", "nói, phát biểu", "Speak in English, please."], ["stand up", "/stænd ʌp/", "đứng lên", "Stand up, please."]]], ["Unit 8 – My school things", [["book", "/bʊk/", "quyển sách", "I have a book."], ["eraser", "/ɪˈreɪzə(r)/", "cục tẩy", "This is my eraser."], ["notebook", "/ˈnəʊtbʊk/", "quyển vở", "I have a notebook."], ["pen", "/pen/", "bút mực, bút bi", "This is my pen."], ["pencil", "/ˈpensl/", "bút chì", "I have a pencil."], ["pencil case", "/ˈpensl keɪs/", "hộp bút", "My pencil case is blue."], ["ruler", "/ˈruːlə(r)/", "thước kẻ", "This is my ruler."], ["school bag", "/skuːl bæɡ/", "cặp sách", "I have a school bag."]]], ["Unit 9 – Colours", [["black", "/blæk/", "màu đen", "My school bag is black."], ["blue", "/bluː/", "màu xanh lam", "I have a blue pen."], ["brown", "/braʊn/", "màu nâu", "This is a brown book."], ["colour", "/ˈkʌlə(r)/", "màu sắc", "What colour is it?"], ["green", "/ɡriːn/", "màu xanh lá", "The ruler is green."], ["orange", "/ˈɒrɪndʒ/", "màu cam", "I like orange."], ["red", "/red/", "màu đỏ", "This pen is red."], ["they", "/ðeɪ/", "họ, chúng (số nhiều)", "They are my friends."], ["white", "/waɪt/", "màu trắng", "The eraser is white."], ["yellow", "/ˈjeləʊ/", "màu vàng", "I have a yellow pencil."]]], ["Unit 10 – Break time activities", [["break time", "/breɪk taɪm/", "giờ ra chơi", "I … at break time."], ["chat", "/tʃæt/", "trò chuyện", "We chat."], ["play badminton", "/pleɪ ˈbædmɪntən/", "chơi cầu lông", "I play badminton at break time."], ["play basketball", "/pleɪ ˈbɑːskɪtbɔːl/", "chơi bóng rổ", "He plays basketball at break time."], ["play chess", "/pleɪ tʃes/", "chơi cờ", "We play chess at break time."], ["play football", "/pleɪ ˈfʊtbɔːl/", "chơi bóng đá", "I play football with my friends."], ["play table tennis", "/pleɪ ˈteɪbl ˈtenɪs/", "chơi bóng bàn", "She plays table tennis at break time."], ["play volleyball", "/pleɪ ˈvɒlibɔːl/", "chơi bóng chuyền", "They play volleyball at break time."], ["play word puzzles", "/pleɪ wɜːd ˈpʌzlz/", "giải ô chữ", "I like to play word puzzles."]]]];
+let ui=0,ci=0,deck=[...DATA[0][1]],score=0,solved=new Set();
+const $=id=>document.getElementById(id);
+function speak(t,rate=.88){if(!window.speechSynthesis){alert("Trình duyệt chưa hỗ trợ đọc. Hãy mở bằng Chrome.");return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=rate;let vs=speechSynthesis.getVoices();u.voice=vs.find(v=>v.lang==="en-GB")||vs.find(v=>v.lang.startsWith("en"))||null;speechSynthesis.speak(u);}
+function buildUnits(){$("units").innerHTML=DATA.map((u,i)=>`<button class="btn unitbtn ${i===ui?'active':'soft'}" data-i="${i}">${u[0].split(" – ")[0]}</button>`).join("");document.querySelectorAll(".unitbtn").forEach(b=>b.onclick=()=>{ui=+b.dataset.i;ci=0;deck=[...DATA[ui][1]];render();});}
+function render(){let w=deck[ci];$("unitLabel").textContent=DATA[ui][0];$("vn").textContent=w[2];$("counter").textContent=`Thẻ ${ci+1}/${deck.length}`;$("bar").style.width=`${100*(ci+1)/deck.length}%`;$("score").textContent=score;$("answer").value="";$("feedback").textContent="";$("feedback").className="feedback";$("reveal").classList.add("hide");$("promptLabel").textContent="Từ tiếng Việt";$("cardInstruction").textContent="Em hãy nhớ từ tiếng Anh tương ứng và tự điền vào ô bên dưới."; $("answer").disabled=false;$("check").disabled=false;$("answer").focus();buildUnits();}
+function reveal(){let w=deck[ci];$("en").textContent=w[0];$("ipa").textContent=w[1];$("example").textContent=w[3];$("reveal").classList.remove("hide");}
+function check(){let a=$("answer").value.trim().toLowerCase().replace(/\s+/g," ");let w=deck[ci],c=w[0].toLowerCase();if(a===c){$("feedback").textContent="🎉 Chính xác! Em nhớ đúng mặt chữ rồi!";$("feedback").className="feedback good";let key=ui+"-"+w[0];if(!solved.has(key)){solved.add(key);score++;$("score").textContent=score;}reveal();$("answer").disabled=true;$("check").disabled=true;speak(w[0]);}else{$("feedback").textContent="💪 Chưa chính xác. Em thử lại nhé! Chú ý chữ cái và khoảng trắng."; $("feedback").className="feedback bad";}}
+$("check").onclick=check;$("answer").onkeydown=e=>{if(e.key==="Enter")check();};
+$("hint").onclick=()=>{let w=deck[ci][0];$("feedback").textContent="Gợi ý: từ cần viết bắt đầu bằng chữ “"+w[0][0].toUpperCase()+"”."; $("feedback").className="feedback";};
+$("listen").onclick=()=>speak(deck[ci][0]);$("slow").onclick=()=>speak(deck[ci][0],.62);
+$("cardNext").onclick=()=>{ci=(ci+1)%deck.length;render();};$("prev").onclick=()=>{ci=(ci-1+deck.length)%deck.length;render();};
+$("shuffle").onclick=()=>{deck.sort(()=>Math.random()-.5);ci=0;render();};render();
+</script></body></html>
